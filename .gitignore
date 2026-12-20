@@ -1,0 +1,6 @@
+.build/
+*.app/
+*.dSYM/
+*.xcuserstate
+xcuserdata/
+.DS_Store
