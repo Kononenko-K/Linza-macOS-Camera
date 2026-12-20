@@ -19,7 +19,7 @@ struct CameraWindow: View {
         .frame(minWidth: 752, minHeight: 500)
         .ignoresSafeArea(.container, edges: .top)
         .background(Color.bar.ignoresSafeArea())
-        .tint(Color.mintAccent)
+        .tint(Color.linzaAccent)
         .preferredColorScheme(.dark)
         .animation(.easeInOut(duration: 0.18), value: studio.showingSettings)
         .animation(.easeInOut(duration: 0.18), value: studio.showingGallery)

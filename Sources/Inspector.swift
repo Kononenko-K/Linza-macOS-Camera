@@ -15,7 +15,7 @@ private struct AdjustmentSlider: View {
                 Button { value = neutral } label: {
                     Text(percent ? String(format: "%.0f %%", value * 100) : String(format: "%+.2f EV", value))
                         .font(.system(size: 12).monospacedDigit())
-                        .foregroundStyle(abs(value - neutral) > 0.0001 ? Color.mintAccent : Color.subdued)
+                        .foregroundStyle(abs(value - neutral) > 0.0001 ? Color.linzaAccent : Color.subdued)
                 }.buttonStyle(.plain).help("Reset value")
             }
             Slider(value: $value, in: range).controlSize(.small).accessibilityLabel(label)
@@ -37,7 +37,7 @@ struct Inspector: View {
                 Text("Image").font(.headline)
                 Spacer()
                 Button("Reset") { studio.profile.image.adjustments = Adjustments() }
-                    .font(.system(size: 12)).buttonStyle(.plain).foregroundStyle(Color.mintAccent)
+                    .font(.system(size: 12)).buttonStyle(.plain).foregroundStyle(Color.linzaAccent)
                     .disabled(studio.profile.image.adjustments == Adjustments())
             }
             AdjustmentSlider(label: "Exposure", value: $studio.profile.image.adjustments.exposure,
@@ -91,7 +91,7 @@ struct Inspector: View {
             }
             Button(action: studio.chooseDirectory) {
                 HStack {
-                    Image(systemName: "folder").foregroundStyle(Color.mintAccent)
+                    Image(systemName: "folder").foregroundStyle(Color.linzaAccent)
                     Text(studio.output.directory.lastPathComponent).lineLimit(1).truncationMode(.middle)
                     Spacer()
                     Text("Change…").foregroundStyle(Color.subdued).font(.system(size: 12))
@@ -109,7 +109,7 @@ struct Inspector: View {
             }.padding(18)
         }
         .frame(width: 270)
-        .background(Color(red: 0.092, green: 0.1, blue: 0.115))
+        .background(Color(red: 0.095, green: 0.09, blue: 0.12))
         .overlay(alignment: .leading) { Color.edge.frame(width: 1) }
     }
 }

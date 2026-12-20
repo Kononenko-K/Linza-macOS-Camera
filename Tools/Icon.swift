@@ -39,8 +39,8 @@ func graphic(_ side: Int, tile: Bool, to url: URL) throws {
         c.addPath(tile)
         c.fillPath()
         c.restoreGState()
-        metal(412, [0x788898, 0x384554, 0x10151c], path: tile)
-        metal(406, [0x414d5c, 0x1d2531, 0x0b111a], path: CGPath(roundedRect: circle(406), cornerWidth: 182, cornerHeight: 182, transform: nil))
+        metal(412, [0x8c88a6, 0x454056, 0x171420], path: tile)
+        metal(406, [0x504d67, 0x252336, 0x100e1e], path: CGPath(roundedRect: circle(406), cornerWidth: 182, cornerHeight: 182, transform: nil))
     } else { c.scaleBy(x: 1.48, y: 1.48) }
     c.saveGState()
     if tile { c.setShadow(offset: CGSize(width: 0, height: -14), blur: 30, color: color(0x000000, alpha: 0.7)) }
@@ -58,7 +58,7 @@ func graphic(_ side: Int, tile: Bool, to url: URL) throws {
     c.restoreGState()
     metal(269, [0x030916, 0x405159, 0x98b1c2])
     disk(262, 0x020914)
-    let tones = [0x97ffdf, 0x40f4de, 0x23cbeb, 0x5092f9, 0x417cd8, 0x05bbb1, 0x6ff8c4]
+    let tones = [0xe3ccff, 0xc39aff, 0x9b75ff, 0x6965fa, 0x587bea, 0x769fff, 0xb5b0ff]
     let step = 2 * CGFloat.pi / CGFloat(tones.count)
     for (i, tone) in tones.enumerated() {
         c.saveGState()
@@ -70,7 +70,7 @@ func graphic(_ side: Int, tile: Bool, to url: URL) throws {
         c.closePath()
         let path = c.path!
         c.clip()
-        c.drawLinearGradient(gradient([tone, 0x0a334e]), start: CGPoint(x: 163, y: 170),
+        c.drawLinearGradient(gradient([tone, 0x271951]), start: CGPoint(x: 163, y: 170),
                              end: CGPoint(x: 150, y: 0), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
         c.addPath(path)
         c.setStrokeColor(color(0x020f1b, alpha: 0.7))
@@ -78,9 +78,9 @@ func graphic(_ side: Int, tile: Bool, to url: URL) throws {
         c.strokePath()
         c.restoreGState()
     }
-    c.drawRadialGradient(gradient([0x05091a, 0x071325, 0x154262, 0x050c1b]),
+    c.drawRadialGradient(gradient([0x08061c, 0x121031, 0x42347e, 0x0d0a21]),
                          startCenter: .zero, startRadius: 0, endCenter: .zero, endRadius: 95, options: [])
-    c.setFillColor(color(0xdaffff, alpha: 0.8))
+    c.setFillColor(color(0xf1eaff, alpha: 0.8))
     c.fillEllipse(in: CGRect(x: -61, y: 29, width: 31, height: 31))
     c.setFillColor(color(0xffffff, alpha: 0.6))
     c.fillEllipse(in: CGRect(x: -22, y: 19, width: 12, height: 12))

@@ -1,19 +1,19 @@
 import SwiftUI
 
 extension Color {
-    static let mintAccent = Color(red: 0.39, green: 0.9, blue: 0.8)
+    static let linzaAccent = Color(red: 0.74, green: 0.67, blue: 1)
     static let recordRed = Color(red: 1, green: 0.28, blue: 0.32)
-    static let bar = Color(red: 0.113, green: 0.12, blue: 0.136)
-    static let subdued = Color(red: 0.69, green: 0.715, blue: 0.74)
+    static let bar = Color(red: 0.12, green: 0.115, blue: 0.15)
+    static let subdued = Color(red: 0.72, green: 0.71, blue: 0.77)
     static let edge = Color.white.opacity(0.09)
 }
 
 extension View {
     func groupBackground(_ active: Bool = false) -> some View {
-        background(active ? Color.mintAccent.opacity(0.14) : Color.white.opacity(0.055),
+        background(active ? Color.linzaAccent.opacity(0.14) : Color.white.opacity(0.055),
                    in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(active ? Color.mintAccent.opacity(0.19) : .white.opacity(0.07)))
+                .strokeBorder(active ? Color.linzaAccent.opacity(0.19) : .white.opacity(0.07)))
     }
 
     func compactMenu() -> some View {
@@ -30,9 +30,9 @@ struct IconLabel: View {
 
     var body: some View {
         Image(systemName: name).font(.system(size: size, weight: .medium))
-            .foregroundStyle(active ? Color.mintAccent : .white.opacity(0.89))
+            .foregroundStyle(active ? Color.linzaAccent : .white.opacity(0.89))
             .frame(width: 34, height: 33)
-            .background(active ? Color.mintAccent.opacity(0.14) : .white.opacity(hovered && enabled ? 0.09 : 0),
+            .background(active ? Color.linzaAccent.opacity(0.14) : .white.opacity(hovered && enabled ? 0.09 : 0),
                         in: RoundedRectangle(cornerRadius: 9))
             .contentShape(Rectangle()).onHover { hovered = $0 }
     }
@@ -79,7 +79,7 @@ struct CameraMenu: View {
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: "web.camera.fill").font(.system(size: 16))
-                    .foregroundStyle(studio.live ? Color.mintAccent : Color.subdued)
+                    .foregroundStyle(studio.live ? Color.linzaAccent : Color.subdued)
                 Text(studio.camera?.name ?? "Select Camera")
                     .lineLimit(1).font(.system(size: 13, weight: .medium))
                     .truncationMode(.middle)
@@ -206,9 +206,9 @@ private struct ModeButton: View {
                 Image(systemName: mode.symbol).font(.system(size: 14))
                 Text(mode.rawValue).font(.system(size: 14, weight: .medium))
             }
-            .foregroundStyle(on ? Color.mintAccent : Color.subdued)
+            .foregroundStyle(on ? Color.linzaAccent : Color.subdued)
             .frame(width: 96, height: 35)
-            .background(on ? Color.mintAccent.opacity(0.115) : .white.opacity(hovered ? 0.06 : 0), in: Capsule())
+            .background(on ? Color.linzaAccent.opacity(0.14) : .white.opacity(hovered ? 0.06 : 0), in: Capsule())
             .contentShape(Capsule())
         }
         .buttonStyle(.plain).disabled(studio.busy && !on).onHover { hovered = $0 }
@@ -258,7 +258,7 @@ private struct ZoomControl: View {
                 }
             } label: {
                 Text(studio.zoomTitle).font(.system(size: 13, weight: .semibold).monospacedDigit())
-                    .foregroundStyle(studio.profile.image.zoom > 1 ? Color.mintAccent : .white)
+                    .foregroundStyle(studio.profile.image.zoom > 1 ? Color.linzaAccent : .white)
                     .frame(width: 46, height: 33).contentShape(Rectangle())
             }.compactMenu().help("Zoom · Reset ⌘0")
             ToolButton(symbol: "plus", title: "Zoom in · ⌘+", size: 12) { studio.zoomStep(1) }
@@ -278,12 +278,12 @@ struct BottomBar: View {
                         Thumbnail(url: file).id(file).frame(width: 52, height: 40)
                     } else {
                         Image(systemName: "photo.on.rectangle.angled").font(.system(size: 19))
-                            .foregroundStyle(studio.showingGallery ? Color.mintAccent : .white.opacity(0.85))
+                            .foregroundStyle(studio.showingGallery ? Color.linzaAccent : .white.opacity(0.85))
                             .frame(width: 52, height: 40)
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 9)).groupBackground(studio.showingGallery)
-                .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(studio.showingGallery ? Color.mintAccent : .clear))
+                .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(studio.showingGallery ? Color.linzaAccent : .clear))
             }.buttonStyle(.plain).help("Recent photos and videos · ⌘E").accessibilityLabel("Gallery")
             ToolButton(symbol: "folder", title: "Open capture folder · ⌘O", size: 17, action: studio.openDirectory)
             if studio.mode == .photo {
@@ -297,7 +297,7 @@ struct BottomBar: View {
                         .overlay(alignment: .bottomTrailing) {
                             if studio.timerDelay > 0 {
                                 Text("\(studio.timerDelay)").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.bar)
-                                    .frame(width: 15, height: 15).background(Color.mintAccent, in: Circle())
+                                    .frame(width: 15, height: 15).background(Color.linzaAccent, in: Circle())
                             }
                         }
                 }.compactMenu().help("Self-timer").disabled(studio.busy || studio.frozen)

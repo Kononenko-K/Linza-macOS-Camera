@@ -142,7 +142,7 @@ struct Viewfinder: View {
             Group {
                 if studio.frozen {
                     Button(action: studio.toggleFreeze) {
-                        Label("Resume", systemImage: "play.fill").badgeStyle(color: .mintAccent)
+                        Label("Resume", systemImage: "play.fill").badgeStyle(color: .linzaAccent)
                     }.buttonStyle(.plain).help("Resume live preview")
                 } else if case .recording(let start) = studio.recording {
                     TimelineView(.periodic(from: start, by: 1)) { context in
@@ -186,7 +186,7 @@ private struct CameraPrompt: View {
 
     var body: some View {
         ZStack {
-            RadialGradient(colors: [Color(red: 0.09, green: 0.14, blue: 0.15), Color(red: 0.05, green: 0.06, blue: 0.07)],
+            RadialGradient(colors: [Color(red: 0.16, green: 0.13, blue: 0.24), Color(red: 0.06, green: 0.055, blue: 0.085)],
                            center: UnitPoint(x: 0.5, y: 0.4), startRadius: 0, endRadius: 395)
             switch studio.phase {
             case .permission:
@@ -229,7 +229,7 @@ private struct CameraPrompt: View {
                     Image(nsImage: lens).resizable().frame(width: 114, height: 114)
                         .shadow(color: .black.opacity(0.34), radius: 12, y: 6).padding(.bottom, 20)
                 } else {
-                    Image(systemName: "camera.aperture").font(.system(size: 68)).foregroundStyle(Color.mintAccent).padding(.bottom, 20)
+                    Image(systemName: "camera.aperture").font(.system(size: 68)).foregroundStyle(Color.linzaAccent).padding(.bottom, 20)
                 }
             }
             Text(title).font(.system(size: 23, weight: .semibold))
@@ -239,9 +239,9 @@ private struct CameraPrompt: View {
             }
             Button(action: action) {
                 Text(button).font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(Color(red: 0.02, green: 0.12, blue: 0.12))
+                    .foregroundStyle(Color.bar)
                     .padding(.horizontal, 22).frame(height: 37)
-                    .background(Color.mintAccent, in: RoundedRectangle(cornerRadius: 11))
+                    .background(Color.linzaAccent, in: RoundedRectangle(cornerRadius: 11))
             }.buttonStyle(.plain).padding(.top, 23)
         }.fixedSize(horizontal: false, vertical: true)
     }
